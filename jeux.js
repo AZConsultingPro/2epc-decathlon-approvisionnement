@@ -53,9 +53,234 @@
     ['Cross-canal','Numérique','Parcours utilisant des canaux complémentaires au cours d’une même opération.','Une étape sur un canal conduit à la suivante sur un autre.','Commander sur le site puis retirer en magasin combine deux canaux.','Deux magasins physiques seuls ne montrent pas un passage entre canaux.'],
     ['Seconde vie','Stock','Remise en circulation d’un article déjà possédé ou utilisé après les vérifications nécessaires.','Un produit peut servir à un nouveau client.','Un vélo repris est contrôlé avant sa remise en vente.','Un article défectueux ne rejoint pas automatiquement l’espace d’occasion.'],
     ['Stock disponible','Stock','Quantité mobilisable pour servir la demande à un instant donné.','Les unités que l’on peut réellement proposer.','Le vendeur vérifie l’état et la disponibilité avant de promettre un retrait.','Un produit réservé ou isolé peut être physiquement présent et indisponible.'],
-    ['Réassort','Stock','Action de compléter le rayon en fonction des besoins et du stock disponible.','Reprendre des produits en réserve pour compléter la présentation.','Le vendeur apporte trois gourdes pour remplir trois places libres.','Réassortir ne signifie pas vider systématiquement toute la réserve.']
+    ['Réassort','Stock','Action de compléter le rayon en fonction des besoins et du stock disponible.','Reprendre des produits en réserve pour compléter la présentation.','Le vendeur apporte trois gourdes pour remplir trois places libres.','Réassortir ne signifie pas vider systématiquement toute la réserve.'],
+    ["TTC", "Offre", "Toutes taxes comprises. Ce montant inclut les taxes applicables à la vente.", "C’est le montant total annoncé au client.", "Un casque affiché à 30 € TTC coûte 30 € au client.", "Un prix hors taxes exclut les taxes."],
+    ["Chiffre d’affaires", "Offre", "Montant des ventes réalisées pendant une période donnée.", "On additionne les ventes de la période.", "Dans le bilan du magasin, lis si le chiffre est exprimé hors taxes ou TTC.", "Le bénéfice tient aussi compte des charges."],
+    ["Enseigne", "Magasin", "Nom sous lequel un magasin ou un réseau de magasins se présente aux clients.", "Le nom que tu repères sur la façade.", "Decathlon est l’enseigne du magasin étudié.", "Le magasin peut vendre des produits de plusieurs marques."],
+    ["Surface de vente", "Magasin", "Espace accessible aux clients pour circuler, choisir et acheter des produits.", "La partie du magasin où les clients font leurs achats.", "Le rayon Cycle et ses allées se trouvent sur la surface de vente.", "La réserve sert au stockage hors de cet espace."],
+    ["Signalétique", "Magasin", "Ensemble des repères visuels qui informent et orientent dans le magasin.", "Les panneaux et pictogrammes qui te guident.", "Le panneau Cycle indique la direction à suivre pour trouver une pompe.", "Une référence identifie un article précis."],
+    ["Fiche produit", "Numérique", "Document ou page qui présente les caractéristiques d’un article.", "La page où tu vérifies les informations sur le modèle.", "Consulte la fiche du casque pour comparer ses tailles.", "Le panier regroupe les articles choisis."],
+    ["Variante", "Offre", "Version d’un même modèle qui se distingue par une caractéristique.", "C’est le même modèle dans une autre taille ou couleur.", "Le maillot bleu taille M et le maillot bleu taille L sont deux variantes.", "Une famille regroupe plusieurs produits."],
+    ["Disponibilité", "Stock", "Possibilité de fournir la référence demandée, au lieu et au moment prévus.", "Peux-tu remettre le bon article au client au moment annoncé ?", "Vérifie que la taille 42 est disponible dans ce magasin.", "Une fiche en ligne ne garantit pas la disponibilité locale."],
+    ["Stock", "Stock", "Ensemble des marchandises détenues à un instant donné.", "Les articles présents en rayon et en réserve.", "Le magasin possède six gourdes en rayon et quatre en réserve.", "Une commande en attente de livraison ne fait pas encore partie du stock physique."],
+    ["Stock réel", "Stock", "Quantité de marchandises effectivement présente, établie par comptage.", "Compte les unités que tu as devant toi.", "Le comptage donne 18 gourdes en rayon et en réserve.", "Le logiciel peut afficher une autre quantité."],
+    ["Stock théorique", "Stock", "Quantité que le suivi des entrées et des sorties indique à un instant donné.", "Le nombre que le logiciel prévoit de trouver.", "La fiche de stock indique 20 gourdes avant le comptage.", "Un comptage établit le stock réel."],
+    ["Écart de stock", "Stock", "Différence entre la quantité réellement comptée et la quantité prévue.", "Le comptage et le logiciel donnent deux nombres différents.", "Tu comptes 18 gourdes alors que la fiche en indique 20.", "Un écart doit être vérifié avant de conclure à une perte."],
+    ["Prélèvement", "Stock", "Action de prendre en stock les articles nécessaires à une opération.", "Tu prends la bonne référence et la quantité demandée.", "Prélève trois casques en réserve pour compléter le rayon.", "Le déballage consiste à ouvrir les emballages."],
+    ["Adresse de stockage", "Stock", "Repère qui indique où une marchandise est rangée.", "Le code ou l’indication pour retrouver le bon emplacement.", "La fiche indique réserve B, étagère 2.", "La référence identifie le produit."],
+    ["Meuble de présentation", "Magasin", "Mobilier sur lequel les produits sont exposés à la clientèle.", "Le support qui accueille les articles en rayon.", "Une étagère présente les boîtes de balles de padel.", "Un chariot sert à déplacer les marchandises."],
+    ["VTT", "Offre", "Vélo tout terrain, conçu pour rouler sur des chemins et des terrains irréguliers.", "Un vélo adapté aux sentiers.", "Oriente le client qui cherche un pneu de VTT vers l’univers Cycle.", "Vérifie les dimensions du pneu avant de le proposer."],
+    ["PFMP", "Formation", "Période de formation en milieu professionnel.", "La période où tu apprends le métier en entreprise avec un tuteur.", "Pendant ta PFMP, tu peux participer au réassort avec ton tuteur.", "Le bilan de PFMP décrit les activités réellement effectuées."],
+    ["CAP", "Formation", "Certificat d’aptitude professionnelle.", "Le diplôme professionnel que tu prépares.", "Ton CAP porte sur les activités du commerce.", "EPC précise la spécialité du diplôme."],
+    ["EPC", "Formation", "Équipier polyvalent du commerce.", "La spécialité de ton CAP.", "En CAP EPC, tu apprends à réceptionner, mettre en rayon et conseiller.", "2EPC est le nom de ta classe."],
+    ["2EPC", "Formation", "Classe de seconde préparant le CAP Équipier polyvalent du commerce dans ton lycée.", "C’est le nom de ta classe.", "Les 2EPC travaillent l’approvisionnement dans ce dossier.", "EPC est le nom de la spécialité."]
   ];
-  const termes = lexRows.map(([mot,theme,definition,simple,exemple,distinction])=>({mot,theme,definition,simple,exemple,distinction,
+  const alias = {
+  "GSS": [
+    "grande surface spécialisée",
+    "grandes surfaces spécialisées"
+  ],
+  "Allée centrale": [
+    "allée principale",
+    "allées principales",
+    "allées centrales"
+  ],
+  "Allée secondaire": [
+    "allées secondaires"
+  ],
+  "Allée périphérique": [
+    "allées périphériques"
+  ],
+  "Univers": [
+    "univers sportif",
+    "univers sportifs"
+  ],
+  "Frontal": [
+    "frontaux",
+    "frontale",
+    "frontales"
+  ],
+  "Famille de produits": [
+    "familles de produits",
+    "famille de produits"
+  ],
+  "Espace commercial": [
+    "espaces commerciaux"
+  ],
+  "Bien durable": [
+    "biens durables"
+  ],
+  "Bien consommable": [
+    "biens consommables"
+  ],
+  "Service marchand": [
+    "services marchands"
+  ],
+  "Service non marchand": [
+    "services non marchands"
+  ],
+  "Marque de distributeur": [
+    "marques de distributeur",
+    "MDD"
+  ],
+  "Marque de producteur": [
+    "marques de producteur"
+  ],
+  "Marque premier prix": [
+    "marques premier prix"
+  ],
+  "Réassort": [
+    "réassortir",
+    "réassortiment",
+    "réapprovisionnement"
+  ],
+  "Omnicanalité": [
+    "omnicanal",
+    "omnicanale",
+    "omnicanaux",
+    "omnicanales"
+  ],
+  "Click and collect": [
+    "click & collect",
+    "retrait en magasin"
+  ],
+  "E-commerce": [
+    "site marchand",
+    "sites marchands",
+    "commerce en ligne"
+  ],
+  "Fiche produit": [
+    "fiches produit",
+    "fiches produits"
+  ],
+  "Stock théorique": [
+    "stock enregistré"
+  ],
+  "Stock réel": [
+    "stock physique"
+  ],
+  "Écart de stock": [
+    "écarts de stock"
+  ],
+  "TTC": [
+    "toutes taxes comprises"
+  ],
+  "PFMP": [
+    "période de formation en milieu professionnel"
+  ],
+  "CAP": [
+    "certificat d’aptitude professionnelle"
+  ],
+  "EPC": [
+    "équipier polyvalent du commerce"
+  ],
+  "VTT": [
+    "vélo tout terrain",
+    "vélo tout-terrain"
+  ],
+  "Meuble de présentation": [
+    "meubles de présentation"
+  ],
+  "Capacité de stockage": [
+    "capacité du meuble",
+    "capacité de présentation"
+  ],
+  "Quotient entier": [
+    "quotients entiers"
+  ],
+  "Compte client": [
+    "comptes clients"
+  ],
+  "Moteur de recherche interne": [
+    "moteurs de recherche internes"
+  ],
+  "Chiffre d’affaires": [
+    "chiffre d'affaires"
+  ],
+  "Surface de vente": [
+    "surfaces de vente"
+  ],
+  "Mise en rayon": [
+    "mettre en rayon"
+  ],
+  "Approvisionnement": [
+    "approvisionner"
+  ],
+  "Déballage": [
+    "déballer"
+  ],
+  "Adresse de stockage": [
+    "adresses de stockage"
+  ],
+  "Monocanal": [
+    "monocanale"
+  ],
+  "Multicanal": [
+    "multicanale",
+    "multicanaux"
+  ],
+  "Assortiment": [
+    "assortiments"
+  ],
+  "Rayon": [
+    "rayons"
+  ],
+  "Gamme": [
+    "gammes"
+  ],
+  "Référence": [
+    "références"
+  ],
+  "Chatbot": [
+    "chatbots"
+  ],
+  "Panier": [
+    "paniers"
+  ],
+  "Bien": [
+    "biens"
+  ],
+  "Service": [
+    "services"
+  ],
+  "Tangible": [
+    "tangibles"
+  ],
+  "Intangible": [
+    "intangibles"
+  ],
+  "Marque": [
+    "marques"
+  ],
+  "Réserve": [
+    "réserves"
+  ],
+  "Longueur": [
+    "longueurs"
+  ],
+  "Hauteur": [
+    "hauteurs"
+  ],
+  "Profondeur": [
+    "profondeurs"
+  ],
+  "Enseigne": [
+    "enseignes"
+  ],
+  "Variante": [
+    "variantes"
+  ],
+  "Disponibilité": [
+    "disponibilités"
+  ],
+  "Stock": [
+    "stocks"
+  ],
+  "Prélèvement": [
+    "prélèvements"
+  ]
+};
+  const termes = lexRows.map(([mot,theme,definition,simple,exemple,distinction])=>({mot,theme,definition,simple,exemple,distinction, alias:alias[mot]||[],
     statut: ['Réserve','Manutention','Stock disponible'].includes(mot)?'Prérequis': ['Démarque','Largeur de l’assortiment','Profondeur de l’assortiment','Cross-canal','Monocanal','Multicanal','Seconde vie','Gamme'].includes(mot)?'Approfondissement ou ouverture':'Dossier 4'}));
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const norm = s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -65,10 +290,10 @@
     return result;
   }
   function lexique(host){
-    host.innerHTML='<section class="jg"><h1>Lexique professionnel</h1><p>Retrouve une définition puis observe comment utiliser le mot en magasin.</p><div class="jg-row"><label>Rechercher un terme<input type="search" placeholder="Ex. frontal, réserve, stock"></label><label>Thème<select><option value="">Tous les thèmes</option>'+[...new Set(termes.map(t=>t.theme))].map(t=>'<option>'+t+'</option>').join('')+'</select></label></div><p role="status"></p><div class="jg-list"></div></section>';
+    host.innerHTML='<section class="jg"><h1>Lexique professionnel</h1><p>Retrouve une définition puis observe comment utiliser le mot en magasin.</p><p><a class="btn" href="#game">Jouer au Lexique Game</a></p><div class="jg-row"><label>Rechercher un terme<input type="search" placeholder="Ex. frontal, réserve, stock"></label><label>Thème<select><option value="">Tous les thèmes</option>'+[...new Set(termes.map(t=>t.theme))].map(t=>'<option>'+t+'</option>').join('')+'</select></label></div><p role="status"></p><div class="jg-list"></div></section>';
     const search=host.querySelector('input'), category=host.querySelector('select'), list=host.querySelector('.jg-list');
     function update(){
-      const result=termes.filter(t=>(!category.value||t.theme===category.value)&&norm(t.mot+' '+t.simple).includes(norm(search.value))).sort((a,b)=>a.mot.localeCompare(b.mot,'fr'));
+      const result=termes.filter(t=>(!category.value||t.theme===category.value)&&norm([t.mot,...t.alias,t.definition,t.simple].join(' ')).includes(norm(search.value))).sort((a,b)=>a.mot.localeCompare(b.mot,'fr'));
       host.querySelector('[role=status]').textContent=result.length+' terme'+(result.length>1?'s':'');
       list.innerHTML=result.map(t=>'<details><summary>'+t.mot+'</summary><small>'+t.theme+' · '+t.statut+'</small><p><b>'+t.definition+'</b></p><p>'+t.simple+'</p><p><strong>En magasin</strong> · '+t.exemple+'</p><p><strong>À distinguer</strong> · '+t.distinction+'</p></details>').join('')||'<p>Essaie une autre recherche.</p>';
     }

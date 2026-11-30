@@ -21,7 +21,7 @@ function tile(path,title,body){return '<a class="tile" href="#'+path+'"><b>'+tit
 const revTiles=()=>tile('lexique','Lexique professionnel','Retrouver un mot, une définition et un exemple.')+tile('game','Lexique Game','Jouer par équipe avec la roulette et le chronomètre.')+tile('escape','Le magasin va ouvrir','Résoudre les problèmes avant l’ouverture.')+tile('synthese','Fiche de synthèse','Revoir les méthodes et imprimer le cours.');
 function home(){
  const last=read('last',''),cards=missions.map((m,i)=>{let total=steps(m).length,n=completion(i+1);return '<a class="card" href="#m'+(i+1)+'/0" style="--accent:'+m.color+'">'+img(m.image,'','cover')+'<div><small>Mission '+(i+1)+'</small><h3>'+m.titre+'</h3><div class="bar"><i style="width:'+Math.min(100,100*n/total)+'%"></i></div><span class="progress">'+n+' / '+total+' étapes parcourues</span></div></a>'}).join('');
- main.innerHTML='<section class="hero"><div class="hero-copy"><div class="kicker">CAP EPC · Dossier 4 · Decathlon</div><h1>Approvisionner<br>la surface de vente</h1><p>Du stock au rayon, prends ton poste dans un magasin de sport et accompagne les clients.</p>'+act(last||'decouverte',last?'Reprendre mon parcours':'Découvrir le magasin','btn')+'</div></section><div class="timeline" aria-label="Progression entre les dossiers"><button data-view="precedent"><small>Dossier 3</small> Ranger en réserve</button><button class="current" data-view="actuel"><small>Dossier 4 · En cours</small> Approvisionner le rayon</button><button data-view="suivant"><small>Dossier 5</small> Lutter contre la démarque</button></div><div id="timeline-detail"></div><div class="section-head"><h2>Les missions en magasin</h2><span>Parcours individuel</span></div><div class="cards">'+cards+'</div><div class="section-head"><h2>S’entraîner et réviser</h2>'+act('revision','Tous les ateliers','')+'</div><div class="tiles">'+revTiles()+'</div><div class="section-head"><h2>Situations de transfert</h2></div><div class="tiles">'+tile('ikea','Chez IKEA','Observer le parcours client à Paris Italie Deux.')+tile('hanout','À l’épicerie du lycée','Appliquer les méthodes aux meubles du Hanout.')+tile('oral','Présenter une marque','Préparer ton support et répéter à voix haute.')+tile('pfmp','Préparer ma PFMP','Faire le point sur les compétences à exercer.')+'</div><p class="quiet" style="margin-top:2rem">Simulation pédagogique indépendante. Les données du magasin virtuel sont fictives.</p>';
+ main.innerHTML='<section class="hero"><div class="hero-copy"><div class="kicker">CAP EPC · Dossier 4 · Decathlon</div><h1>Approvisionner<br>la surface de vente</h1><p>Du stock au rayon, prends ton poste dans un magasin de sport et accompagne les clients.</p>'+act(last||'decouverte',last?'Reprendre mon parcours':'Découvrir le magasin','btn')+act('game','Lexique Game par équipe','btn hero-game')+'</div></section><div class="timeline" aria-label="Progression entre les dossiers"><button data-view="precedent"><small>Dossier 3</small> Ranger en réserve</button><button class="current" data-view="actuel"><small>Dossier 4 · En cours</small> Approvisionner le rayon</button><button data-view="suivant"><small>Dossier 5</small> Lutter contre la démarque</button></div><div id="timeline-detail"></div><div class="section-head"><h2>Les missions en magasin</h2><span>Parcours individuel</span></div><div class="cards">'+cards+'</div><div class="section-head"><h2>S’entraîner et réviser</h2>'+act('revision','Tous les ateliers','')+'</div><div class="tiles">'+revTiles()+'</div><div class="section-head"><h2>Situations de transfert</h2></div><div class="tiles">'+tile('ikea','Chez IKEA','Observer le parcours client à Paris Italie Deux.')+tile('hanout','À l’épicerie du lycée','Appliquer les méthodes aux meubles du Hanout.')+tile('oral','Présenter une marque','Préparer ton support et répéter à voix haute.')+tile('pfmp','Préparer ma PFMP','Faire le point sur les compétences à exercer.')+'</div><p class="quiet" style="margin-top:2rem">Simulation pédagogique indépendante. Les données du magasin virtuel sont fictives.</p>';
  main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let k=b.dataset.view;$('#timeline-detail').innerHTML='<div class="panel">'+({precedent:'<h3>Ranger les produits en réserve</h3><p>Le dossier travaillé avec Madame Miri prépare le prélèvement des bons articles. Vérifie tes repères : adresse de stockage, identification et passage dégagé. Ces prérequis généraux sont à confirmer avec elle.</p>'+act('diagnostic','Tester mes repères'),actuel:'<h3>De la réserve au client</h3><p>Repère l’univers, vérifie la référence, prépare les produits et détermine la quantité à présenter.</p>'+act('decouverte','Voir la carte du magasin'),suivant:'<h3>La lutte contre la démarque</h3><p>Un produit cassé, une erreur de référence ou un mouvement oublié peut créer un écart entre stock réel et stock enregistré. Le prochain dossier abordera la prévention de ces pertes.</p>'+act('chaine','Suivre une marchandise')})[k]+'</div>'})
 }
 function chain(){const labels=['Réception','Réserve','Identification','Déballage','Mise en rayon','Achat du client','Suivi du stock'];const why=['Compare les colis reçus au document de livraison.','Range chaque colis à son adresse pour faciliter le prélèvement.','Vérifie la référence et la destination du produit.','Ouvre avec soin, contrôle l’état et trie les emballages.','Présente la quantité autorisée en maintenant les passages libres.','Renseigne le client et laisse l’encaissement enregistrer la sortie.','Compare stock enregistré et stock réel. Signale les écarts pour limiter les pertes.'];main.innerHTML=head('Le parcours d’une marchandise')+'<div class="sheet"><div class="chain"></div><p class="cue" id="chain-note"></p><div class="actions"><button id="chain-next">Étape suivante</button><button id="chain-play" aria-pressed="false">Animer le trajet</button></div></div>'+act('m1/0','Commencer la mission 1');let at=0;function draw(){let c=$('.chain');c.replaceChildren(...labels.map((v,i)=>{let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',i===at);b.onclick=()=>{at=i;draw()};return b}));$('#chain-note').textContent=why[at];}let timer=0;
@@ -30,7 +30,7 @@ function chain(){const labels=['Réception','Réserve','Identification','Déball
  $('#chain-play').onclick=()=>{if(timer){stop();return}if(at===labels.length-1)at=0;draw();$('#chain-play').textContent='Mettre en pause';$('#chain-play').setAttribute('aria-pressed','true');timer=setInterval(()=>{if(at<labels.length-1){at++;draw()}else stop()},2100)};
  window.addEventListener('decathlon:leave',stop,{once:true});draw()}
 function diag(){const questions=[['Un carton masque une issue.','Dégager le passage avant le prélèvement.','Prélever d’abord tous les cartons.'],['Deux cartons se ressemblent.','Lire la référence, la quantité et l’adresse indiquée.','Se fier à la couleur du carton.'],['Un carton est humide en réserve.','Isoler et signaler le lot pour contrôle.','Le déposer directement en rayon.']];main.innerHTML=head('Réactiver les repères de réserve','Trois décisions pour préparer la prise de poste.')+'<div class="sheet" id="diag"></div>'+act('chaine','Suivre le parcours d’une marchandise');questions.forEach(([q,yes,no],i)=>{let box=document.createElement('section');box.innerHTML='<h3>'+q+'</h3><div class="actions"></div><p role="status"></p>';[...(i===1?[yes,no]:[no,yes])].forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>{box.lastElementChild.textContent=opt===yes?'Décision adaptée. '+yes:'Reprends le repère de sécurité ou d’identification. '+yes;put('diag'+i,opt===yes)};box.querySelector('.actions').append(b)});$('#diag').append(box)})}
-function discover(){const f=DECATHLON_SOURCES.france;const asks=['Magasins en France (hors magasins éphémères)','Collaborateurs en France (tous contrats)','Chiffre d’affaires France TTC (milliards d’euros)','Produits vendus en seconde vie'];const targets=[f.stores,f.team,f.revenueBillionEUR,f.secondLife];main.innerHTML=head('Prendre son poste chez Decathlon','Recherche les chiffres du bilan France 2023, puis repère ce qui caractérise cette enseigne.')+'<div class="split"><section class="sheet"><h2>Carte d’identité de l’enseigne</h2><p>Ton tuteur te demande une présentation de trente secondes pour un nouvel équipier. Ouvre le bilan et relève son année et son périmètre.</p><a href="'+f.source+'" target="_blank" rel="noopener">Consulter le bilan Decathlon France 2023</a><div class="fields">'+asks.map((v,i)=>'<label>'+v+'<input inputmode="decimal" data-key="chiffre'+i+'"></label>').join('')+'</div><label class="blocklabel">Secteur, type de commerce, univers et services<textarea data-key="enseigne"></textarea></label><div class="actions"><button class="primary" id="check-card">Vérifier les chiffres</button></div><div id="card-note" role="status"></div><details class="fiche"><summary>Indice 1</summary>Vérifie que le bilan porte sur la France et sur l’année 2023.</details><details class="fiche"><summary>Indice 2</summary>Repère les encadrés réseau, collaborateurs, chiffre d’affaires et seconde vie. Saisis le chiffre d’affaires en milliards.</details><details class="fiche"><summary>Corrigé et repères métier</summary><p>France, 2023 : 319 magasins, 24 000 collaborateurs, 4,752 milliards d’euros TTC, 425 000 produits vendus en seconde vie. Une GSS concentre un large choix dans un secteur. Ici, le sport réunit notamment Cycle, Fitness et Randonnée. L’atelier, la location et la seconde vie complètent l’offre.</p></details></section><aside class="panel">'+img('facade','Façade illustrative d’un magasin de sport')+'<h3>Le magasin de sport</h3><p>'+f.context+'</p>'+act('chaine','Suivre la marchandise')+'</aside></div>'+act('m1/0','Commencer la mission 1','btn primary');bindFields();$('#check-card').onclick=()=>{let count=targets.reduce((n,t,i)=>n+(Number(($('[data-key=chiffre'+i+']').value||'').replace(/\s/g,'').replace(',','.'))===t),0);$('#card-note').textContent=count+' / 4 chiffres exacts. Compare chaque rubrique au bilan et à son unité.'}}
+function discover(){const f=DECATHLON_SOURCES.france;const asks=['Magasins en France (hors magasins éphémères)','Collaborateurs en France (tous contrats)','Chiffre d’affaires France TTC (milliards d’euros)','Produits vendus en seconde vie'];const targets=[f.stores,f.team,f.revenueBillionEUR,f.secondLife];main.innerHTML=head('Prendre son poste chez Decathlon','Recherche les chiffres du bilan France 2023, puis repère ce qui caractérise cette enseigne.')+'<div class="split"><section class="sheet"><h2>Carte d’identité de l’enseigne</h2><p>Ton tuteur te demande une présentation de trente secondes pour un nouvel équipier. Ouvre le bilan et relève son année et son périmètre.</p><a href="'+f.source+'" target="_blank" rel="noopener">Consulter le bilan Decathlon France 2023</a><div class="fields">'+asks.map((v,i)=>'<div class="fact-field"><span>'+v+'</span><input aria-label="'+esc(v)+'" inputmode="decimal" data-key="chiffre'+i+'"></div>').join('')+'</div><label class="blocklabel">Secteur, type de commerce, univers et services<textarea data-key="enseigne"></textarea></label><div class="actions"><button class="primary" id="check-card">Vérifier les chiffres</button></div><div id="card-note" role="status"></div><details class="fiche"><summary>Indice 1</summary>Vérifie que le bilan porte sur la France et sur l’année 2023.</details><details class="fiche"><summary>Indice 2</summary>Repère les encadrés réseau, collaborateurs, chiffre d’affaires et seconde vie. Saisis le chiffre d’affaires en milliards.</details><details class="fiche"><summary>Corrigé et repères métier</summary><p>France, 2023 : 319 magasins, 24 000 collaborateurs, 4,752 milliards d’euros TTC, 425 000 produits vendus en seconde vie. Une GSS concentre un large choix dans un secteur. Ici, le sport réunit notamment Cycle, Fitness et Randonnée. L’atelier, la location et la seconde vie complètent l’offre.</p></details></section><aside class="panel">'+img('facade','Façade illustrative d’un magasin de sport')+'<h3>Le magasin de sport</h3><p>'+f.context+'</p>'+act('chaine','Suivre la marchandise')+'</aside></div>'+act('m1/0','Commencer la mission 1','btn primary');bindFields();$('#check-card').onclick=()=>{let count=targets.reduce((n,t,i)=>n+(Number(($('[data-key=chiffre'+i+']').value||'').replace(/\s/g,'').replace(',','.'))===t),0);$('#card-note').textContent=count+' / 4 chiffres exacts. Compare chaque rubrique au bilan et à son unité.'}}
 function bindFields(){main.querySelectorAll('[data-key]').forEach(e=>{let k='notes.'+e.dataset.key;e.value=read(k,'');e.addEventListener('input',()=>put(k,e.value))})}
 function mission(mi,asked){let m=missions[mi-1],all=steps(m),i=Number.isInteger(asked)?Math.min(all.length-1,Math.max(0,asked)):0,path='m'+mi+'/'+i;put('last',path);let done=read('stages',{}),ai=i-1,n=m.ateliers.length;
  main.innerHTML=crumbs('Mission '+mi)+'<section class="missionhead"><div><small>Dossier 4 · Mission '+mi+'</small><h1>'+m.long+'</h1></div>'+img(m.image,'Illustration de la situation professionnelle','')+'</section><nav class="steps" aria-label="Étapes de la mission">'+all.map((s,j)=>'<a '+(i===j?'aria-current="step" ':'')+'class="'+(i===j?'active ':'' )+(done['m'+mi+'/'+j]?'done':'')+'" href="#m'+mi+'/'+j+'">'+esc(s)+'</a>').join('')+'</nav><section class="work"><div class="kicker">Étape '+(i+1)+' sur '+all.length+'</div><h2>'+all[i]+'</h2><div id="task"></div></section><div class="toolbar">'+(i>0?act('m'+mi+'/'+(i-1),'Précédent'):'')+'<button class="primary" id="next">'+(i<all.length-1?'Terminer cette étape et continuer':'Terminer le parcours de la mission')+'</button>'+act('lexique','Lexique')+'</div>';
@@ -43,20 +43,79 @@ function mission(mi,asked){let m=missions[mi-1],all=steps(m),i=Number.isInteger(
  else{task.innerHTML='<p>'+m.lien+'</p><label class="blocklabel">Sur cette mission, où en es-tu ?<select id="confidence"><option value="">Choisir ma position</option><option>Je suis autonome</option><option>J’ai encore besoin d’un indice</option><option>J’ai besoin de refaire la situation avec de l’aide</option></select></label><p>'+act('pfmp','Ouvrir mon bilan de compétences')+'</p>';$('#confidence').value=read('bilan.m'+mi,'');$('#confidence').onchange=e=>put('bilan.m'+mi,e.target.value)}
  $('#next').onclick=()=>{done[path]=true;put('stages',done);if(i===all.length-1){put('last',mi===4?'pfmp':'m'+(mi+1)+'/0');location.hash='profil'}else location.hash='m'+mi+'/'+(i+1)};
 }
-// En évaluation, le lexique reste un outil de révision séparé.
-function annotate(root){
- if(!root||!window.Jeux?.termes)return;
- const terms=window.Jeux.termes.slice().sort((a,b)=>b.mot.length-a.mot.length);
- const dict=new Map(terms.map(t=>[t.mot.toLocaleLowerCase('fr'),t]));
- const wordPattern=new RegExp('(?<![\\p{L}])('+terms.map(t=>t.mot.split('').map(c=>'()[]{}.*+?^$|'.includes(c)?'\\'+c:c).join('')).join('|')+')(?![\\p{L}])','giu');
- const seen=new Set();
- const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let item;const nodes=[];
- while(item=walk.nextNode()){let parent=item.parentElement;if(parent?.closest('p,li,figcaption,dd')&&!parent.closest('button,a,select,label,textarea,.dec-evaluation,[role=status],[aria-live]'))nodes.push(item)}
- for(let t of nodes){let value=t.nodeValue,frag=document.createDocumentFragment(),start=0;
-  for(const m of value.matchAll(wordPattern)){let term=dict.get(m[0].toLocaleLowerCase('fr'));if(!term||seen.has(term.mot))continue;seen.add(term.mot);frag.append(value.slice(start,m.index));let b=document.createElement('button');b.type='button';b.className='term';b.textContent=m[0];b.setAttribute('aria-label','Définition : '+term.mot);
-   b.onclick=()=>{let d=document.querySelector('#term-body');d.innerHTML='<h2>'+esc(term.mot)+'</h2><p>'+esc(term.definition)+'</p><p>'+esc(term.simple)+'</p><p><strong>En magasin</strong><br>'+esc(term.exemple)+'</p>';document.querySelector('#term-dialog').showModal()};frag.append(b);start=m.index+m[0].length}
-  if(start){frag.append(value.slice(start));t.replaceWith(frag)}
- }
+// The same entries power the dictionary, inline definitions and revision game.
+const vocabulary = new Map();
+const wordKey = word => word.toLocaleLowerCase('fr').replace(/['’]/g,'’').replace(/[-‐‑]/g,'-').replace(/\s+/g,' ');
+for (const entry of window.Jeux.termes) {
+  for (const form of [entry.mot, ...entry.alias]) vocabulary.set(wordKey(form), entry);
+}
+const escapePattern = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const vocabularyPattern = new RegExp('(?<![\\p{L}\\p{N}_])(?:' +
+  [...vocabulary.keys()].sort((a,b)=>b.length-a.length).map(word =>
+    escapePattern(word).replace(/’/g,"['’]").replace(/-/g,'[-‐‑]').replace(/ /g,'\\s+')
+  ).join('|') + ')(?![\\p{L}\\p{N}_])', 'giu');
+const protectedText = 'script,style,svg,textarea,input,[contenteditable=true],.dec-evaluation,.crumb,.steps,.toolbar,.vocab-tools,.term,[aria-hidden=true]';
+const interactiveText = 'button,a,select,label,summary,[role=button],[draggable=true]';
+let vocabularyObserver;
+function definitionButton(form,entry) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'term';
+  button.textContent = form;
+  button.setAttribute('aria-label','Définition : '+entry.mot);
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick = () => {
+    document.querySelector('#term-body').innerHTML = '<h2 id="term-title">'+esc(entry.mot)+'</h2><p>'+esc(entry.definition)+'</p><p>'+esc(entry.simple)+'</p><p><strong>En magasin</strong><br>'+esc(entry.exemple)+'</p>';
+    document.querySelector('#term-dialog').showModal();
+  };
+  return button;
+}
+function enableVocabulary(route) {
+  vocabularyObserver?.disconnect();
+  if (['eval','lexique','profil'].includes(route) || main.querySelector('.dec-evaluation')) return;
+  const tools = document.createElement('details');
+  tools.className = 'vocab-tools';
+  tools.innerHTML = '<summary>Vocabulaire de cet écran</summary><div></div>';
+  const host = main.querySelector('#task') || main;
+  if (host === main) main.append(tools); else host.after(tools);
+  function refresh() {
+    vocabularyObserver?.disconnect();
+    const controls = new Set();
+    const scope = route === 'game' ? main.querySelector('.jg-explain') : main;
+    const walk = scope && document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while(walk && walk.nextNode()) {
+      const node=walk.currentNode, parent=node.parentElement;
+      if(parent && !parent.closest(protectedText) && (route!=='escape' || parent.closest('[data-helptext],[data-feedback]'))) nodes.push(node);
+    }
+    for(const node of nodes) {
+      const value=node.nodeValue, blocked=node.parentElement.closest(interactiveText);
+      let start=0, fragment;
+      for(const match of value.matchAll(vocabularyPattern)) {
+        const entry=vocabulary.get(wordKey(match[0]));
+        if (!entry) continue;
+        // « bien » ne désigne un produit que lorsqu’il est employé comme nom.
+        if(wordKey(match[0])==='bien' && !/(?:\b(?:un|le|du|ce|chaque)\s+|^\s*)$/iu.test(value.slice(0,match.index))) continue;
+        if(blocked) { controls.add(entry); continue; }
+        fragment ||= document.createDocumentFragment();
+        fragment.append(value.slice(start,match.index),definitionButton(match[0],entry));
+        start=match.index+match[0].length;
+      }
+      if(fragment) {fragment.append(value.slice(start));node.replaceWith(fragment);}
+    }
+    const entries=[...controls].sort((a,b)=>a.mot.localeCompare(b.mot,'fr'));
+    const key=entries.map(x=>x.mot).join('|');
+    if(tools.dataset.words!==key) {
+      tools.dataset.words=key;
+      tools.querySelector('div').replaceChildren(...entries.map(entry=>definitionButton(entry.mot,entry)));
+    }
+    tools.hidden=!entries.length;
+    vocabularyObserver.observe(main,{subtree:true,childList:true,characterData:true});
+  }
+  vocabularyObserver=new MutationObserver(records => {
+    if(records.some(record => !record.target.parentElement?.closest('[data-clock]') && !record.target.closest?.('[data-clock]'))) refresh();
+  });
+  refresh();
 }
 function localSummary(){
  const lines=[...missions.map(m=>m.titre),'Validation finale'].map((title,i)=>{
@@ -96,15 +155,16 @@ const pages={
 function render(){
  window.dispatchEvent(new Event('decathlon:leave'));let [route='accueil',idx]=location.hash.slice(1).split('/');if(!route)route='accueil';if(route==='main'){main.focus();return}
  document.documentElement.classList.toggle('no-motion',read('reducedMotion',false));document.querySelector('#profile-label').textContent=profiles[active]?.prenom||'Mon espace';
- document.querySelectorAll('.barinner nav a').forEach(a=>{let current=route==='prof'?'prof':['game','escape','lexique','revision','synthese','pfmp','ikea','hanout','oral'].includes(route)?'revision':'accueil';if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('.barinner nav a').forEach(a=>{let current=route==='game'?'game':route==='prof'?'prof':['escape','lexique','revision','synthese','pfmp','ikea','hanout','oral'].includes(route)?'revision':'accueil';if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(/^m[1-4]$/.test(route))mission(Number(route[1]),Number(idx));else if(route==='profil')profile();else if(route==='revision')revisions();else if(route==='decouverte')discover();else if(route==='chaine')chain();else if(route==='diagnostic')diag();
  else if(route==='eval'){let i=Math.min(4,Math.max(0,Number(idx)||0));main.innerHTML=head(i===4?'Validation finale':'Validation de la mission '+(i+1))+'<div class="work" id="module"></div>';window.Evaluations.mount($('#module'),i)}
  else if(pages[route]){let [name,mod,fn]=pages[route];main.innerHTML=crumbs(name)+'<section id="module" class="sheet"></section>';window[mod][fn]($('#module'));if(route==='prof')$('#module').insertAdjacentHTML('beforeend','<details class="fiche"><summary>Accès direct aux ateliers et validations</summary><div class="tiles">'+missions.map((m,i)=>tile('m'+(i+1)+'/0',m.titre,'Mission '+(i+1))).join('')+[0,1,2,3,4].map(i=>tile('eval/'+i,i<4?'Validation mission '+(i+1):'Validation finale','Accès élève')).join('')+'</div></details>')}
  else home();
- if(/^m[1-4]$/.test(route)&&$('#task'))annotate($('#task'));
+
  if(route==='pfmp')main.insertAdjacentHTML('beforeend',localSummary());
  if(route==='prof')$('#module').insertAdjacentHTML('beforeend','<details class="fiche"><summary>Ressources du manuel et référentiel</summary><ul>'+DECATHLON_SOURCES.manual.map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label)+'</a> · '+esc(r.type)+' · p. '+r.page+'</li>').join('')+'</ul><a href="'+DECATHLON_SOURCES.curriculum.url+'" target="_blank" rel="noopener">Référentiel du CAP EPC</a></details>');
  if(route==='prof')$('#module').insertAdjacentHTML('beforeend','<details class="fiche"><summary>Fiches de mathématiques à imprimer</summary><p><a href="supports/maths-eleve.html" target="_blank" rel="noopener">Fiche élève : quantités à mettre en rayon</a></p><p><a href="supports/maths-corrige.html" target="_blank" rel="noopener">Corrigé et fiche de conduite</a></p></details>');
+ enableVocabulary(route);
  document.title=(main.querySelector('h1')?.textContent||pages[route]?.[0]||'Parcours')+' | Terrain de vente';
  if(memoryMode)toast('Le stockage local est indisponible sur cet appareil.');
 }
