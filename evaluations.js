@@ -50,7 +50,13 @@ criteres:['Identifie la référence et la famille.','Vérifie la capacité dispo
   function lire(index) {
     try {
       const saved = JSON.parse(localStorage.getItem(key(index)) || '{}');
-      if (saved && Array.isArray(saved.tentatives)) return saved;
+      if (saved && Array.isArray(saved.tentatives)) {
+        const tentatives=saved.tentatives.filter(r=>r && Array.isArray(r.choix) && r.choix.length===5 &&
+          r.choix.every(n=>Number.isInteger(n)&&n>=0&&n<=3) && typeof r.ouverte==='string' &&
+          typeof r.date==='string' && Number.isFinite(Date.parse(r.date)));
+        tentatives.forEach(r=>{r.points=r.choix.reduce((s,c,j)=>s+(c===validations[index].questions[j].cle?2:0),0);r.noteHumaine=null;});
+        return {brouillon:saved.brouillon||{},tentatives};
+      }
     } catch (_) {}
     return {brouillon:{},tentatives:[]};
   }
