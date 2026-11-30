@@ -42,7 +42,13 @@ q("Dans l'épicerie pédagogique, les clients confondent deux familles et sollic
 ouverte:"À l'épicerie pédagogique, un nouveau produit arrive pendant que des clients cherchent un article. Décris ta démarche de la réserve au rayon, une réponse au client et un contrôle qui prévient une perte.",
 criteres:['Identifie la référence et la famille.','Vérifie la capacité disponible et gère le surplus.','Oriente le client avec une information exploitable.','Décrit un contrôle pertinent pour prévenir une perte.']}
 ];
-  const liens = [];
+  const liens = [
+    "https://docs.google.com/forms/d/e/1FAIpQLSd44fG2CmWpvHams7FcFu_NhOqY4FdgV6XIUsaQ_nlmvS6F7w/viewform",
+    "https://docs.google.com/forms/d/e/1FAIpQLSddma7HSur4_3_K8xrXMgwczuCrDvAs1tqczUW5eDC5IljnBQ/viewform",
+    "https://docs.google.com/forms/d/e/1FAIpQLScHP4ldXYKujrA1BPmGrocw9Gyf4iCd4OV_PP2IrrmEJATpHA/viewform",
+    "https://docs.google.com/forms/d/e/1FAIpQLSe9uaG8DaL5pTbKh80t4QbgzZS3F7XioMLbqiT6OWLipl6qZg/viewform",
+    "https://docs.google.com/forms/d/e/1FAIpQLSdV4f36i2vUX4u3WX7TWnpNDRPOh6iINK9_ImgagrM_I61Pog/viewform"
+];
   function key(index) {
     const prefix = typeof window.storagePrefix === 'function' ? window.storagePrefix() : '2epc-decathlon:';
     return prefix + 'evaluation-' + index;
