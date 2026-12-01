@@ -374,7 +374,52 @@
     let index=0;const order=shuffle(teams);for(const group of groups.values()){for(const name of shuffle(group))order[index++%n].members.push(name);}
     return teams;
   }
+function createLexiqueMusic(gameArea) {
+  const panel = document.createElement('section');
+  panel.setAttribute('aria-label', 'Musique du Lexique Game');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  const player = document.createElement('div');
+  panel.append(toggle, player);
+  gameArea.before(panel);
+  const preference = 'boulanger.lexique.muet';
+  let muted = false;
+  let cue = '';
+  try { muted = localStorage.getItem(preference) === '1'; } catch {}
+  function draw() {
+    toggle.textContent = muted ? 'Rétablir le son' : 'Couper le son';
+    player.replaceChildren();
+    if (!cue || muted) return;
+    const opening = cue === 'opening';
+    const id = opening ? 'XnAK78RyKpc' : '04854XqcfCY';
+    const frame = document.createElement('iframe');
+    frame.title = opening ? 'Hymne de la Ligue des champions' : 'Queen · We Are the Champions';
+    frame.width = '356'; frame.height = '201';
+    frame.style.cssText = 'display:block;max-width:100%;border:0';
+    frame.allow = 'autoplay; encrypted-media; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1' + (opening ? '&start=18' : '');
+    const link = document.createElement('a');
+    link.href = 'https://youtu.be/' + id + (opening ? '?t=18' : '');
+    link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'Ouvrir sur YouTube';
+    player.append(frame, link);
+  }
+  toggle.onclick = () => {
+    muted = !muted;
+    try { localStorage.setItem(preference, muted ? '1' : '0'); } catch {}
+    draw();
+  };
+  draw();
+  return {
+    play(next) { cue = next; draw(); },
+    stop() { if (cue) { cue = ''; draw(); } },
+    show(visible) { panel.hidden = !visible; }
+  };
+}
   function game(host){
+    const gameMusic = createLexiqueMusic(host);
+    window.addEventListener('decathlon:leave', () => gameMusic.stop(), {once:true});
     let stop=()=>{}, teams=[], deck=[],round=0,answers=[],outcome=[],settings={},expired=false, deadline=0;
     const el=s=>host.querySelector(s);
     function save(phase){
@@ -388,7 +433,7 @@
       const button=document.createElement('button');button.type='button';button.textContent='Réinitialiser la partie';button.className='jg-quiet';button.addEventListener('click',resetGame);host.querySelector('.jg').append(button);
     }
     function setup(){
-      stop();const saved=loadTeams();
+      gameMusic.stop();stop();const saved=loadTeams();
       host.innerHTML='<section class="jg"><header class="jg-head"><div><small>Révision collective</small><h1>Lexique Game</h1><p>Chaque îlot propose sa réponse. Le professeur valide la manche et explique le résultat.</p></div></header><form class="jg-panel"><div class="jg-row"><label>Équipes<select name="mode"><option value="manual">Composer ou reprendre les îlots</option><option value="draw">Tirer les équipes au sort</option></select></label><label>Nombre de manches<input type="number" name="rounds" min="1" max="'+questions.length+'" value="10" required></label><label>Secondes par question<input type="number" name="duration" min="5" max="300" value="40" required></label><label>Difficulté<select name="level"><option>Tous niveaux</option><option>Découverte</option><option>Application</option><option>Maîtrise</option></select></label></div><div class="jg-manual"><label>Un îlot par ligne. Membres facultatifs après les deux-points.<textarea name="manual" rows="4"></textarea></label></div><div class="jg-draw" hidden><label>Nombre d’équipes<input type="number" name="count" min="2" max="12" value="3"></label><label>Un prénom ou pseudonyme par ligne. Pour équilibrer selon un repère choisi, ajoute | puis le repère.<textarea name="students" rows="5" placeholder="Joueur 1 | A&#10;Joueur 2 | B"></textarea></label><label class="jg-check"><input type="checkbox" name="balance"> Répartir les repères entre les équipes</label></div><label class="jg-check"><input type="checkbox" name="audio"> Signal sonore en fin de temps</label><p class="jg-note">Les îlots restent dans cet onglet pour une autre partie. Utilisez des pseudonymes sur un ordinateur partagé.</p><button type="submit">Préparer la partie</button> <button type="button" class="jg-quiet" name="clear">Effacer les îlots mémorisés</button><p role="status"></p></form></section>';
       const f=el('form'), status=el('[role=status]');f.elements.manual.value=(saved.length?saved:[{name:'Îlot bleu',members:[]},{name:'Îlot vert',members:[]}]).map(t=>t.name+(t.members.length?' : '+t.members.join(', '):'')).join('\n');
       f.elements.mode.onchange=()=>{el('.jg-manual').hidden=f.elements.mode.value!=='manual';el('.jg-draw').hidden=f.elements.mode.value!=='draw';};
@@ -405,7 +450,7 @@
     }
     function ready(){
       host.innerHTML='<section class="jg"><h1>Les équipes sont prêtes</h1><p>'+deck.length+' manches · '+settings.timer+' secondes par question. Chaque bonne réponse validée rapporte un point.</p><div class="jg-tiles">'+teams.map(t=>'<article><b>'+h(t.name)+'</b><p>'+h(t.members.join(', ')||'Équipe constituée')+'</p></article>').join('')+'</div><div class="jg-dial" aria-hidden="true"><span>◆</span></div><div class="jg-roulette" role="status">Tire un îlot pour ouvrir la discussion.</div><button data-spin>Tirer un îlot</button> <button data-start>Commencer la première manche</button> <button data-back class="jg-quiet">Recomposer les équipes</button></section>';
-      el('[data-spin]').onclick=()=>roulette(el('.jg-roulette'),teams);el('[data-start]').onclick=()=>begin(false);el('[data-back]').onclick=setup;
+      el('[data-spin]').onclick=()=>roulette(el('.jg-roulette'),teams);el('[data-start]').onclick=()=>{begin(false);gameMusic.play('opening')};el('[data-back]').onclick=setup;
     }
     function roulette(output,group){
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('no-motion');
@@ -434,6 +479,7 @@
     }
     function finish(){
       retain('partie',null);const ranking=[...teams].sort((a,b)=>b.score-a.score);
+      if(ranking.some(t=>t.score>0))gameMusic.play('win');else gameMusic.stop();
       host.innerHTML='<section class="jg"><small>'+deck.length+' manches jouées</small><h1>Classement final</h1><ol class="jg-ranking">'+ranking.map(t=>'<li><b>'+ (ranking.findIndex(r=>r.score===t.score)+1) +'. '+h(t.name)+'</b><span>'+t.score+' / '+deck.length+'</span></li>').join('')+'</ol><button>Nouvelle partie</button></section>';el('button').onclick=setup;
     }
     const saved=recall('partie');
